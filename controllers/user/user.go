@@ -55,11 +55,13 @@ func (u *UserController) Login(c *gin.Context) {
 	}
 
 	user, err := u.services.GetUser().Login(c, req)
-	if err != nil {
+	if user.User.Username != req.Username {
+		errMessage := http.StatusText(http.StatusNotFound)
 		responses.HttpResponse(responses.ParamHttpResp{
-			Code: http.StatusBadRequest,
-			Err:  err,
-			Gin:  c,
+			Code:    http.StatusNotFound,
+			Err:     err,
+			Message: &errMessage,
+			Gin:     c,
 		})
 		return
 	}
