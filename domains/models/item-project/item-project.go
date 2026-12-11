@@ -14,11 +14,11 @@ type ItemProject struct {
 	Name        string         `gorm:"type:varchar(100);not null"`
 	Link        *string        `gorm:"type:varchar(200)"`
 	Description string         `gorm:"type:text;not null"`
-	Images      pq.StringArray `gorm:"typetext[]"`
+	Images      pq.StringArray `gorm:"type:text[]"`
 	CreatedAt   *time.Time
 	Updated     *time.Time
 	DeletedAt   *gorm.DeletedAt
 	IsDeleted   bool `gorm:"type:bool"`
 
-	ItemProjectImage []ItemProjectImage `gorm:"foreignKey:ItemProjecID;references:ID;constraint:OnUpdate:CASCADE,OnDelete:CASCADE"`
+	ItemProjectImage []ItemProjectImage `gorm:"foreignKey:ItemProjectID;references:ID;constraint:OnUpdate:CASCADE,OnDelete:CASCADE"`
 }
