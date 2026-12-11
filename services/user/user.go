@@ -2,8 +2,10 @@ package services
 
 import (
 	"context"
+	commErr "raka-portofolio-backend/common/errors"
 	"raka-portofolio-backend/config"
 	"raka-portofolio-backend/constants"
+	constErr "raka-portofolio-backend/constants/errors"
 	"raka-portofolio-backend/domains/dto"
 	"raka-portofolio-backend/repositories"
 	"time"
@@ -32,19 +34,6 @@ func NewUserService(repositories repositories.IRepositoryRegistry) IUserService 
 	}
 }
 
-func (u *UserService) isUsernameExist(ctx context.Context, username string) bool {
-	user, err := u.repositories.GetUser().FindByUsername(ctx, username)
-	if err != nil {
-		return false
-	}
-
-	if user != nil {
-		return true
-	}
-
-	return false
-}
-
 func (u *UserService) Login(ctx context.Context, req *dto.LoginRequest) (*dto.LoginResponse, error) {
 	user, err := u.repositories.GetUser().FindByUsername(ctx, req.Username)
 	if err != nil {
@@ -53,7 +42,7 @@ func (u *UserService) Login(ctx context.Context, req *dto.LoginRequest) (*dto.Lo
 
 	err = bcrypt.CompareHashAndPassword([]byte(user.Password), []byte(req.Password))
 	if err != nil {
-		return nil, err
+		return nil, commErr.WrapError(constErr.ErrPaswordDoesNotMatch)
 	}
 
 	expirationTime := time.Now().Add(time.Duration(config.Config.JwtExpirationTime) * time.Minute).Unix()
@@ -64,10 +53,8 @@ func (u *UserService) Login(ctx context.Context, req *dto.LoginRequest) (*dto.Lo
 	}
 
 	claim := &Claims{
-		User: data,
-		RegisteredClaims: jwt.RegisteredClaims{
-			ExpiresAt: jwt.NewNumericDate(time.Unix(expirationTime, 0)),
-		},
+		User:      data,
+		ExpiresAt: jwt.NewNumericDate(time.Unix(expirationTime, 0)),
 	}
 
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claim)
