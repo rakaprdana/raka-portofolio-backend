@@ -24,26 +24,26 @@ type UpdateItemProject struct {
 }
 
 type ItemProjectResponse struct {
-	UUID        uuid.UUID              `json:"uuid"`
-	Name        string                 `json:"name" validate:"required"`
-	Link        string                 `json:"link"`
-	Description string                 `json:"description" validate:"required"`
-	Images      []multipart.FileHeader `json:"images"`
-	CreatedAtAt *time.Time             `json:"created_at"`
-	UpdatedAt   *time.Time             `json:"updated_at"`
-	DeletedAt   *gorm.DeletedAt        `json:"deleted_at"`
-	IsDeleted   bool                   `json:"is_deleted"`
+	UUID        uuid.UUID       `json:"uuid"`
+	Name        string          `json:"name" validate:"required"`
+	Link        string          `json:"link"`
+	Description string          `json:"description" validate:"required"`
+	Images      []string        `json:"images"`
+	CreatedAtAt *time.Time      `json:"created_at"`
+	UpdatedAt   *time.Time      `json:"updated_at"`
+	DeletedAt   *gorm.DeletedAt `json:"deleted_at"`
+	IsDeleted   bool            `json:"is_deleted"`
 }
 
 type ItemProjectDetailResponse struct {
-	Name        string                 `json:"name" validate:"required"`
-	Link        string                 `json:"link"`
-	Description string                 `json:"description" validate:"required"`
-	Images      []multipart.FileHeader `json:"images"`
-	CreatedAtAt *time.Time             `json:"created_at"`
-	UpdatedAt   *time.Time             `json:"updated_at"`
-	DeletedAt   *gorm.DeletedAt        `json:"deleted_at"`
-	IsDeleted   bool                   `json:"is_deleted"`
+	Name        string          `json:"name" validate:"required"`
+	Link        string          `json:"link"`
+	Description string          `json:"description" validate:"required"`
+	Images      []string        `json:"images"`
+	CreatedAtAt *time.Time      `json:"created_at"`
+	UpdatedAt   *time.Time      `json:"updated_at"`
+	DeletedAt   *gorm.DeletedAt `json:"deleted_at"`
+	IsDeleted   bool            `json:"is_deleted"`
 }
 
 //Pagination

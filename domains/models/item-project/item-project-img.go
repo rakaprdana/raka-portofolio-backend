@@ -14,7 +14,7 @@ type ItemProjectImage struct {
 	FileName      string    `gorm:"type:varchar(255);not null"`
 	MimeType      string    `gorm:"type:varchar(100);not null"`
 	Size          int64     `gorm:"not null"`
-	Date          []byte    `gorm:"not null"`
+	Data          []byte    `gorm:"not null"`
 	CreatedAt     *time.Time
 	UpdatedAt     *time.Time
 	DeletedAt     *gorm.DeletedAt

@@ -16,7 +16,7 @@ type ItemProject struct {
 	Description string         `gorm:"type:text;not null"`
 	Images      pq.StringArray `gorm:"type:text[]"`
 	CreatedAt   *time.Time
-	Updated     *time.Time
+	UpdatedAt   *time.Time
 	DeletedAt   *gorm.DeletedAt
 	IsDeleted   bool `gorm:"type:bool"`
 
