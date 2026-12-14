@@ -148,7 +148,7 @@ func (i *ItemProjectRepository) Update(
 		Link:        req.Link,
 		Description: req.Description,
 		Images:      req.Images,
-		Updated:     &now,
+		UpdatedAt:   &now,
 	}
 
 	err := i.db.

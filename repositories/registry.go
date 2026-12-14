@@ -2,6 +2,7 @@ package repositories
 
 import (
 	"context"
+	itemProject "raka-portofolio-backend/repositories/item-project"
 	userRepo "raka-portofolio-backend/repositories/user"
 
 	"gorm.io/gorm"
@@ -14,6 +15,7 @@ type Registry struct {
 type IRepositoryRegistry interface {
 	Transaction(ctx context.Context, fn func(txRepo IRepositoryRegistry) error) error
 	GetUser() userRepo.IUserRepository
+	GetItemProject() itemProject.IItemProjectRepo
 }
 
 func NewRepositoryRegistry(db *gorm.DB) IRepositoryRegistry {
@@ -35,4 +37,8 @@ func (r *Registry) Transaction(
 
 func (r *Registry) GetUser() userRepo.IUserRepository {
 	return userRepo.NewUserRepository(r.db)
+}
+
+func (r *Registry) GetItemProject() itemProject.IItemProjectRepo {
+	return itemProject.NewItemProjecRepo(r.db)
 }
