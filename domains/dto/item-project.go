@@ -48,7 +48,7 @@ type ItemProjectDetailResponse struct {
 
 //Pagination
 
-type RepairJobRequestParam struct {
+type ItemProjectRequestParam struct {
 	Page       int     `form:"page" validate:"required"`
 	Limit      int     `form:"limit" validate:"required"`
 	SortColumn *string `form:"sortColumn"`
