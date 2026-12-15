@@ -98,7 +98,7 @@ func (i *ItemProjectController) GetByUUID(c *gin.Context) {
 }
 
 func (i *ItemProjectController) Create(c *gin.Context) {
-	req := dto.ItemProjectRequest{}
+	req := &dto.ItemProjectRequest{}
 	if err := c.ShouldBindWith(req, binding.FormMultipart); err != nil {
 		responses.HttpResponse(responses.ParamHttpResp{
 			Code: http.StatusBadRequest,
@@ -122,7 +122,7 @@ func (i *ItemProjectController) Create(c *gin.Context) {
 		return
 	}
 
-	result, err := i.services.GetItemProject().Create(c, &req)
+	result, err := i.services.GetItemProject().Create(c, req)
 	if err != nil {
 		responses.HttpResponse(responses.ParamHttpResp{
 			Code: http.StatusBadRequest,

@@ -15,7 +15,7 @@ type ItemProject struct {
 	Link        *string        `gorm:"type:varchar(200)"`
 	Description string         `gorm:"type:text;not null"`
 	Images      pq.StringArray `gorm:"type:text[]"`
-	CreatedAt   *time.Time
+	CreatedAt   *time.Time     `gorm:"autoCreateTime"`
 	UpdatedAt   *time.Time
 	DeletedAt   *gorm.DeletedAt
 	IsDeleted   bool `gorm:"type:bool"`

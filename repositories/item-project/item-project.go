@@ -226,7 +226,7 @@ func (i *ItemProjectRepository) UpdateImages(
 ) error {
 	err := i.db.
 		WithContext(ctx).
-		Model(&models.ItemProjectImage{}).
+		Model(&models.ItemProject{}).
 		Where("id =?", id).
 		Update("images", pq.StringArray(images)).
 		Error

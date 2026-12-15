@@ -209,7 +209,7 @@ func (i *ItemProjectService) Create(ctx context.Context, req *dto.ItemProjectReq
 		Name:        itemProject.Name,
 		Link:        *itemProject.Link,
 		Description: itemProject.Description,
-		Images:      itemProject.Images,
+		Images:      imageUrls,
 		CreatedAtAt: itemProject.CreatedAt,
 		UpdatedAt:   itemProject.UpdatedAt,
 		DeletedAt:   itemProject.DeletedAt,
