@@ -2,6 +2,7 @@ package routes
 
 import (
 	"raka-portofolio-backend/controllers"
+	itemProject "raka-portofolio-backend/routes/item-project"
 	user "raka-portofolio-backend/routes/user"
 
 	"github.com/gin-gonic/gin"
@@ -30,6 +31,11 @@ func (r *Registry) userRoute() user.IUserRoute {
 	return user.NewUserRoute(r.controllers, r.group)
 }
 
+func (r *Registry) itemProjectRoute() itemProject.IItemProjectRoute {
+	return itemProject.NewItemProjectRoute(r.controllers, r.group)
+}
+
 func (r *Registry) Serve() {
 	r.userRoute().Run()
+	r.itemProjectRoute().Run()
 }
