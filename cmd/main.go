@@ -44,7 +44,6 @@ var command = &cobra.Command{
 		time.Local = loc
 		err = db.AutoMigrate(
 			&models.User{},
-			&models.Upload{},
 			&modelProject.ItemProject{},
 			&modelProject.ItemProjectImage{},
 		)
