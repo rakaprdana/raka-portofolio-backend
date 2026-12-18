@@ -9,7 +9,7 @@ import (
 )
 
 type ItemProject struct {
-	ID          uint           `gorm:"primaryKet;autoIncrement"`
+	ID          uint           `gorm:"primaryKey;autoIncrement"`
 	UUID        uuid.UUID      `gorm:"type:uuid;not null"`
 	Name        string         `gorm:"type:varchar(100);not null"`
 	Link        *string        `gorm:"type:varchar(200)"`
