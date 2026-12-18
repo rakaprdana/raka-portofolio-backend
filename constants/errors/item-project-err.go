@@ -6,6 +6,6 @@ var (
 	ErrProjectNotFound = errors.New("Project not found")
 )
 
-var RepairJobErrors = []error{
+var ProjectError = []error{
 	ErrProjectNotFound,
 }
